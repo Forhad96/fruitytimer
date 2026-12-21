@@ -1,0 +1,319 @@
+@import "tailwindcss";
+
+/* Tailwind's `dark:` utility normally keys off a `.dark` class. We theme with a
+   data attribute instead, so re-point the variant at it. */
+@custom-variant dark ([data-mode="dark"] &);
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* semantic tokens — the values are re-declared per mode below, so every
+     `bg-panel` / `text-soft` / `border-line` utility re-themes instantly */
+  --color-panel: var(--bg-panel);
+  --color-card: var(--bg-card);
+  --color-cardh: var(--bg-cardh);
+  --color-chip: var(--bg-chip);
+  --color-line: var(--line);
+  --color-line2: var(--line2);
+  --color-fg: var(--fg);
+  --color-soft: var(--fg-soft);
+  --color-dim: var(--fg-dim);
+  --color-accent: var(--accent);
+  --color-accentfg: var(--accent-fg);
+}
+
+/* ------------------------------------------------------------------ *
+ *  MODES
+ * ------------------------------------------------------------------ */
+:root,
+[data-mode="dark"] {
+  color-scheme: dark;
+  --bg-panel: rgba(11, 11, 13, 0.82);
+  --bg-card: rgba(255, 255, 255, 0.055);
+  --bg-cardh: rgba(255, 255, 255, 0.13);
+  --bg-chip: rgba(255, 255, 255, 0.08);
+  --line: rgba(255, 255, 255, 0.12);
+  --line2: rgba(255, 255, 255, 0.42);
+  --fg: #ffffff;
+  --fg-soft: rgba(255, 255, 255, 0.64);
+  --fg-dim: rgba(255, 255, 255, 0.4);
+  --accent-fg: #ffffff;
+  --accent: #f2482f;
+  --panel-solid: rgba(11, 11, 13, 0.9);
+  --desktop-base: #0b0d14;
+  --desktop-mesh:
+    radial-gradient(85% 70% at 12% 8%, rgba(122, 62, 168, 0.55) 0%, transparent 60%),
+    radial-gradient(75% 65% at 88% 12%, rgba(196, 60, 78, 0.45) 0%, transparent 62%),
+    radial-gradient(90% 75% at 78% 92%, rgba(214, 128, 42, 0.4) 0%, transparent 60%),
+    radial-gradient(70% 60% at 22% 88%, rgba(46, 96, 168, 0.4) 0%, transparent 62%),
+    radial-gradient(120% 100% at 50% 45%, rgba(12, 14, 22, 0) 40%, rgba(6, 7, 12, 0.85) 100%);
+  --desktop-wash: linear-gradient(
+    135deg,
+    rgba(4, 6, 14, 0.4),
+    rgba(4, 6, 14, 0.18) 50%,
+    rgba(4, 6, 14, 0.46)
+  );
+  --desktop-filter: saturate(1.08) brightness(0.96);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.6);
+  /* floating widget chrome */
+  --w-chrome-bg: rgba(12, 12, 14, 0.5);
+  --w-chrome-line: rgba(255, 255, 255, 0.18);
+  --w-chrome-fg: rgba(255, 255, 255, 0.92);
+  --w-readout: #ffffff;
+  --w-readout-shadow:
+    0 2px 0 rgba(0, 0, 0, 0.32), 0 5px 20px rgba(0, 0, 0, 0.55), 0 1px 3px rgba(0, 0, 0, 0.6);
+  --w-pill-bg: rgba(0, 0, 0, 0.38);
+  --w-pill-fg: #ffffff;
+  --w-grip-bg: rgba(12, 12, 14, 0.55);
+  --w-grip-line: rgba(255, 255, 255, 0.4);
+  --w-grip-fg: #ffffff;
+}
+
+[data-mode="light"] {
+  color-scheme: light;
+  --bg-panel: rgba(255, 255, 255, 0.93);
+  --bg-card: rgba(24, 26, 38, 0.05);
+  --bg-cardh: rgba(24, 26, 38, 0.1);
+  --bg-chip: rgba(24, 26, 38, 0.06);
+  --line: rgba(24, 26, 38, 0.14);
+  --line2: rgba(24, 26, 38, 0.4);
+  --fg: #14151b;
+  --fg-soft: #454856;
+  --fg-dim: #6b6e7d;
+  --accent-fg: #ffffff;
+  --accent: #e8590c;
+  --panel-solid: rgba(255, 255, 255, 0.9);
+  --desktop-base: #f4f1ec;
+  --desktop-mesh:
+    radial-gradient(85% 70% at 12% 8%, rgba(255, 178, 143, 0.75) 0%, transparent 60%),
+    radial-gradient(75% 65% at 88% 12%, rgba(255, 214, 130, 0.7) 0%, transparent 62%),
+    radial-gradient(90% 75% at 78% 92%, rgba(186, 214, 255, 0.8) 0%, transparent 60%),
+    radial-gradient(70% 60% at 22% 88%, rgba(206, 186, 255, 0.65) 0%, transparent 62%),
+    radial-gradient(120% 100% at 50% 45%, rgba(255, 255, 255, 0) 40%, rgba(255, 255, 255, 0.6) 100%);
+  --desktop-wash: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.5),
+    rgba(255, 250, 244, 0.28) 50%,
+    rgba(240, 246, 255, 0.55)
+  );
+  --desktop-filter: saturate(1.12) brightness(1.04);
+  --shadow-lg: 0 24px 60px rgba(30, 34, 60, 0.18);
+  --w-chrome-bg: rgba(255, 255, 255, 0.8);
+  --w-chrome-line: rgba(26, 27, 34, 0.14);
+  --w-chrome-fg: rgba(26, 27, 34, 0.88);
+  --w-readout: #241a17;
+  --w-readout-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.7), 0 6px 22px rgba(255, 255, 255, 0.85), 0 1px 3px rgba(255, 255, 255, 0.9);
+  --w-pill-bg: rgba(255, 255, 255, 0.66);
+  --w-pill-fg: #2a211c;
+  --w-grip-bg: rgba(255, 255, 255, 0.78);
+  --w-grip-line: rgba(26, 27, 34, 0.18);
+  --w-grip-fg: #2a211c;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  background: var(--fg) /* painted over instantly by the app shell */;
+  overflow: hidden;
+}
+
+/* film grain for the desktop backdrop — inline SVG, no binary asset */
+:root {
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* theme transition */
+.app-shell,
+.app-shell * {
+  transition:
+    background-color 0.28s ease,
+    border-color 0.28s ease,
+    color 0.28s ease;
+}
+
+/* ---------------- left rail ----------------
+   The rail is height-capped and scrolls instead of pushing the Connect card
+   off-screen. A thin inline scrollbar keeps the 288px column steady. */
+.rail {
+  scrollbar-width: thin;
+  scrollbar-gutter: stable;
+  -webkit-overflow-scrolling: touch;
+  /* mask the hard edge while scrolling */
+  mask-image: linear-gradient(to bottom, transparent 0, #000 8px, #000 calc(100% - 10px), transparent 100%);
+}
+.rail::-webkit-scrollbar {
+  width: 6px;
+}
+.rail::-webkit-scrollbar-thumb {
+  background: var(--line2);
+  border-radius: 999px;
+  opacity: 0.6;
+}
+.rail::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* fruit-tinted wash used when "Tint UI" is enabled */
+.accent-wash {
+  background:
+    radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%),
+    radial-gradient(100% 80% at 0% 100%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%);
+}
+
+/* mode-agnostic focus ring */
+.ring-accent:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* make the desktop window feel transparent in Electron too */
+html {
+  background: transparent;
+}
+
+/* the floating widget window (Electron overlay) must have no backdrop */
+html[data-view="widget"],
+html[data-view="widget"] body {
+  background: transparent !important;
+}
+
+/* ---------------- range inputs ---------------- */
+input[type="range"].range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 18px;
+  background: transparent;
+  cursor: pointer;
+}
+input[type="range"].range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--line);
+}
+input[type="range"].range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  margin-top: -5px;
+  height: 14px;
+  width: 14px;
+  border-radius: 999px;
+  background: var(--accent);
+  border: 2px solid var(--panel-solid, rgba(0, 0, 0, 0.25));
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
+}
+input[type="range"].range::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--line);
+}
+input[type="range"].range::-moz-range-thumb {
+  height: 14px;
+  width: 14px;
+  border: 2px solid rgba(0, 0, 0, 0.25);
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+/* ---------------- fruit animations ---------------- */
+@keyframes fruitPulse {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.02);
+  }
+}
+.fruit-pulse {
+  animation: fruitPulse 2.4s ease-in-out infinite;
+  transform-origin: 50% 55%;
+}
+
+@keyframes fruitFlash {
+  0% {
+    opacity: 0;
+    transform: scale(1);
+  }
+  25% {
+    opacity: 1;
+    transform: scale(1.035);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+  75% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+.fruit-flash {
+  animation: fruitFlash 1.2s ease-in-out 2;
+  transform-origin: 50% 55%;
+}
+
+@keyframes floatIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.float-in {
+  animation: floatIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+.slide-in {
+  animation: slideIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ---------------- scrollbars ---------------- */
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--line2);
+  border-radius: 999px;
+  opacity: 0.5;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--fg-dim);
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* remove number input spinners for a cleaner panel */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}

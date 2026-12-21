@@ -1,0 +1,84 @@
+# electron-builder configuration for FruityTimer
+# One file, three platforms. Run:
+#   npm run dist:linux | dist:win | dist:mac | dist:all
+appId: com.fruitytimer.app
+productName: FruityTimer
+copyright: Copyright © 2026 FruityTimer contributors
+
+directories:
+  output: release
+  buildResources: build
+
+files:
+  - dist/**/*
+  - electron/**/*
+  - package.json
+
+asar: true
+compression: maximum
+removePackageScripts: true
+
+# ---------------------------------------------------------------- Linux
+linux:
+  icon: build/icons/
+  category: Utility
+  synopsis: Floating fruit-shaped Pomodoro timer
+  description: >
+    A frameless, transparent, always-on-top Pomodoro timer shaped like a
+    fruit. 17 themes, custom durations, synthesized alarms or your own audio
+    file, light/dark mode, and a tray menu.
+  maintainer: you@example.com
+  vendor: FruityTimer
+  target:
+    - target: AppImage
+      arch: [x64, arm64]
+    - target: deb
+      arch: [x64]
+    - target: snap
+      arch: [x64]
+  desktop:
+    Name: FruityTimer
+    Comment: Floating fruit-shaped focus timer
+    StartupWMClass: fruitytimer
+    Categories: Utility;Clock;
+
+# ---------------------------------------------------------------- Windows
+win:
+  icon: build/icons/512x512.png
+  artifactName: ${productName}-Setup-${version}.${ext}
+  requestedExecutionLevel: asInvoker
+  target:
+    - target: nsis
+      arch: [x64]
+    - target: portable
+      arch: [x64]
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowElevation: true
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: always
+  createStartMenuShortcut: true
+  shortcutName: FruityTimer
+  uninstallDisplayName: FruityTimer
+
+# ---------------------------------------------------------------- macOS
+mac:
+  icon: build/icons/512x512.png
+  category: public.app-category.productivity
+  artifactName: ${productName}-${version}-${arch}.${ext}
+  darkModeSupport: true
+  extendInfo:
+    LSUIElement: true # menu-bar/agent app: no Dock icon
+    NSAppleEventsUsageDescription: FruityTimer needs automation permission for focus features.
+  target:
+    - target: dmg
+      arch: [x64, arm64]
+    - target: zip
+      arch: [x64, arm64]
+
+# Uncomment while developing to skip code signing:
+# mac:
+#   identity: null
+# afterSign: scripts/notarize.js
