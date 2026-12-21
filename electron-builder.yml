@@ -21,6 +21,7 @@ removePackageScripts: true
 # ---------------------------------------------------------------- Linux
 linux:
   icon: build/icons/
+  artifactName: ${productName}-${version}-${os}-${arch}.${ext}
   category: Utility
   synopsis: Floating fruit-shaped Pomodoro timer
   description: >
@@ -34,8 +35,6 @@ linux:
       arch: [x64, arm64]
     - target: deb
       arch: [x64]
-    - target: snap
-      arch: [x64]
   desktop:
     Name: FruityTimer
     Comment: Floating fruit-shaped focus timer
@@ -45,12 +44,10 @@ linux:
 # ---------------------------------------------------------------- Windows
 win:
   icon: build/icons/512x512.png
-  artifactName: ${productName}-Setup-${version}.${ext}
+  artifactName: ${productName}-${version}-${os}-${arch}.${ext}
   requestedExecutionLevel: asInvoker
   target:
     - target: nsis
-      arch: [x64]
-    - target: portable
       arch: [x64]
 
 nsis:
@@ -67,15 +64,13 @@ nsis:
 mac:
   icon: build/icons/512x512.png
   category: public.app-category.productivity
-  artifactName: ${productName}-${version}-${arch}.${ext}
+  artifactName: ${productName}-${version}-${os}-${arch}.${ext}
   darkModeSupport: true
   extendInfo:
     LSUIElement: true # menu-bar/agent app: no Dock icon
     NSAppleEventsUsageDescription: FruityTimer needs automation permission for focus features.
   target:
     - target: dmg
-      arch: [x64, arm64]
-    - target: zip
       arch: [x64, arm64]
 
 # Uncomment while developing to skip code signing:

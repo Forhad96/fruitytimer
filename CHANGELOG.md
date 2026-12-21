@@ -4,6 +4,26 @@ All notable changes to FruityTimer are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [1.2.0] — 2026-12-21
+
+### Added
+
+- GitHub Actions release workflow (`.github/workflows/release.yml`): tag-triggered (`v*`) and
+  manual (`workflow_dispatch`) cross-platform build on Windows/macOS/Linux, uploading installers as
+  artifacts and publishing a single GitHub Release with auto-generated notes.
+- README "Downloads" section with a per-platform download table and unsigned-build warnings.
+
+### Changed
+
+- Installer targets trimmed to clearly-identifiable user-facing installers: Linux AppImage + deb
+  (dropped snap), Windows NSIS (dropped portable), macOS dmg (dropped zip).
+- Installer filenames now include the OS and architecture:
+  `${productName}-${version}-${os}-${arch}.${ext}` (e.g. `FruityTimer-1.2.0-windows-x64.exe`).
+
+### Fixed
+
+- `dist:linux` / `dist:win` / `dist:mac` npm scripts now match the trimmed targets.
+
 ## [1.1.0] — 2026-12-21
 
 ### Added

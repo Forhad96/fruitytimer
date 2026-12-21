@@ -28,6 +28,7 @@ The same React codebase also runs as a plain browser preview when Electron's pre
 - [Settings, state and persistence](#settings-state-and-persistence)
 - [Icons and assets](#icons-and-assets)
 - [Building and packaging](#building-and-packaging)
+- [Downloads](#downloads)
 - [Testing and verification](#testing-and-verification)
 - [Versioning](#versioning)
 - [Troubleshooting](#troubleshooting)
@@ -49,7 +50,7 @@ The same React codebase also runs as a plain browser preview when Electron's pre
 - **Light/dark/auto modes** — CSS-variable driven; optional fruit-coloured accent tint.
 - **Tray + shortcuts** — tray menu for show/hide, start/pause, reset, skip, theme, colour scheme, settings and quit. Global shortcuts: `Alt+Shift+P` (start/pause), `Alt+Shift+R` (reset). In-window: `Space` toggle, `R` reset.
 - **State persistence** — settings in `localStorage`; widget geometry and always-on-top in `widget-state.json` in Electron's userData directory.
-- **Packaging** — `electron-builder` config for Linux (AppImage, deb, snap), Windows (NSIS, portable) and macOS (dmg, zip).
+- **Packaging** — `electron-builder` config for Linux (AppImage, deb), Windows (NSIS), macOS (dmg) and auto GitHub Release publishing.
 
 ---
 
@@ -117,9 +118,9 @@ only (no AppImage/deb/snap). The executable name is the `package.json` `name`, c
 | `npm run electron:dev` | Vite + Electron in development (hot reload) |
 | `npm run electron:start` | Build renderer, then `electron .` |
 | `npm run dist:dir` | Build + unpacked app in `release/linux-unpacked` (fastest way to test Electron changes) |
-| `npm run dist:linux` | Build + Linux AppImage/deb/snap |
-| `npm run dist:win` | Build + Windows NSIS/portable |
-| `npm run dist:mac` | Build + macOS dmg/zip |
+| `npm run dist:linux` | Build + Linux AppImage/deb |
+| `npm run dist:win` | Build + Windows NSIS installer |
+| `npm run dist:mac` | Build + macOS dmg (x64 + arm64) |
 | `npm run dist:all` | Build for all platforms |
 | `npm run version:patch` | Bump patch version in `package.json` (no git tag) |
 | `npm run version:minor` | Bump minor version |
@@ -415,18 +416,39 @@ The `bridge:send` relay skips the sender window and sends to the other window if
 ## Building and packaging
 
 `electron-builder.yml` packages `dist/**/*`, `electron/**/*`, `package.json` into `app.asar`.
-Artifact names use `${version}` from `package.json`.
 
 ```bash
 npm run dist:dir            # unpacked app (release/linux-unpacked) — quick verification
-npm run dist:linux          # AppImage + deb + snap
-npm run dist:win            # NSIS + portable
-npm run dist:mac            # dmg + zip
+npm run dist:linux          # AppImage + deb
+npm run dist:win            # NSIS installer
+npm run dist:mac            # dmg (x64 + arm64)
 ```
+
+Installer filenames use `${productName}-${version}-${os}-${arch}.${ext}` so users can tell platforms apart (e.g. `FruityTimer-1.1.0-windows-x64.exe`, `FruityTimer-1.1.0-mac-arm64.dmg`, `FruityTimer-1.1.0-linux-x64.AppImage`).
 
 - The unpacked binary is `release/linux-unpacked/react-vite-tailwind` (name from package.json).
 - `npm run electron:start` builds the renderer and runs `electron .` against `dist/`.
 - Build output goes to `release/`; `dist/` is the Vite single-file bundle.
+
+---
+
+## Downloads
+
+Installers for every release are attached to the GitHub Releases page:
+
+**[Download the latest FruityTimer release](https://github.com/Forhad96/fruitytimer/releases/latest)**
+
+| Platform | Architecture | File |
+|---|---|---|
+| Windows | x64 | `FruityTimer-<version>-windows-x64.exe` |
+| macOS | Apple Silicon (M-series) | `FruityTimer-<version>-mac-arm64.dmg` |
+| macOS | Intel | `FruityTimer-<version>-mac-x64.dmg` |
+| Linux | x86-64 (AppImage) | `FruityTimer-<version>-linux-x64.AppImage` |
+| Linux | x86-64 (Debian/Ubuntu) | `FruityTimer-<version>-linux-x64.deb` |
+
+> **Unsigned builds:** the installers are not code-signed. On first launch, Windows SmartScreen and
+> macOS Gatekeeper will warn you. On Windows click **More info → Run anyway**. On macOS right-click
+> the app → **Open** (or allow it under System Settings → Privacy & Security).
 
 ---
 

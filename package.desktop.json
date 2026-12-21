@@ -2,7 +2,7 @@
   "name": "fruitytimer",
   "productName": "FruityTimer",
   "description": "A floating, resizable, always-on-top fruit-shaped Pomodoro timer for Linux, Windows and macOS.",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "license": "MIT",
   "author": "FruityTimer contributors",
   "private": true,
