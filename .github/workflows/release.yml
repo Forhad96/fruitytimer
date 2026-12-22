@@ -30,6 +30,7 @@ jobs:
 
       - name: Detect package manager
         id: pkg
+        shell: bash
         run: |
           if [ -f pnpm-lock.yaml ]; then echo "pm=pnpm" >> "$GITHUB_OUTPUT";
           elif [ -f yarn.lock ]; then echo "pm=yarn" >> "$GITHUB_OUTPUT";
@@ -48,6 +49,7 @@ jobs:
           cache: ${{ steps.pkg.outputs.pm == 'npm' && 'npm' || (steps.pkg.outputs.pm == 'yarn' && 'yarn' || 'pnpm') }}
 
       - name: Install dependencies
+        shell: bash
         run: |
           case "${{ steps.pkg.outputs.pm }}" in
             pnpm) pnpm install ;;
