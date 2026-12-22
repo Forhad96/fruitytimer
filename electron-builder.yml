@@ -18,6 +18,10 @@ asar: true
 compression: maximum
 removePackageScripts: true
 
+# Never publish from the build step. The release job in the workflow is the
+# only place that publishes, and it publishes with $(GH_TOKEN).
+publish: never
+
 # ---------------------------------------------------------------- Linux
 linux:
   icon: build/icons/
